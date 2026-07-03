@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Spam Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📱 SMS Spam Detector</h1>
+        <p>Enter an SMS message to check if it's spam.</p>
+        
+        <form action="/predict" method="POST">
+            <textarea name="sms" placeholder="Type your message here..." rows="6" required></textarea>
+            <button type="submit">🔍 Predict</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result {% if 'Spam' in prediction %}spam{% else %}ham{% endif %}">
+            <h2>{{ prediction }}</h2>
+            <p><strong>Confidence:</strong> {{ probability }}%</p>
+            <p><strong>Message:</strong> "{{ original_message }}"</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
